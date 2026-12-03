@@ -1,38 +1,46 @@
-# Splash Screen App - Pynexia
+# Splash Screen App
 
-A branded introductory splash screen app built for the Pynexia Android Internship Task.
+A native Android application developed as part of the **Pynexia Android Internship Task**.
 
-Displays the Pynexia logo with animation on app launch, then automatically navigates to the main screen.
+The application introduces the Pynexia brand through an animated splash screen, displaying the company logo before automatically navigating to the main screen.
 
-## Demo
+## Overview
 
-**Repo:** https://github.com/MagdyDeveloper007/SplashScreenApp
+The app demonstrates a simple splash screen flow using Kotlin, Android Activities, XML layouts, and Android animations.
 
-**Flow:** App Launch → SplashActivity (Logo + Animation + 2.5s Delay) → MainActivity
+**Application flow:**
+
+```text
+App Launch
+    |
+    v
+SplashActivity
+    |
+    +-- Display Pynexia Logo
+    |
+    +-- Run Fade-in Animation
+    |
+    +-- Wait 2.5 Seconds
+    |
+    v
+MainActivity
+```
 
 ## Features
 
-- Branded introductory screen with Pynexia logo
-- Splash screen fade-in animation
-- Automatic navigation after delay
-- Clean back stack - splash is removed with `finish()`
+- **Branded Splash Screen:** Displays the Pynexia logo when the application launches.
+- **Fade-in Animation:** Adds a smooth visual introduction to the splash screen.
+- **Automatic Navigation:** Navigates to the main screen after a 2.5-second delay.
+- **Main Thread Handling:** Uses Android's main Looper to schedule the navigation task.
+- **Clean Navigation Flow:** Finishes the splash activity after navigating to the main screen, preventing it from remaining in the back stack.
 
 ## Tech Stack
 
-- **Language:** Kotlin
-- **UI:** XML with ConstraintLayout
-- **IDE:** Android Studio
-- **Min SDK:** 26 (Android 8.0 Oreo)
-- **Target SDK:** 36 (Android 16)
-- **Compile SDK:** 36
-
-## Implementation Details
-
-### 1. Activity Lifecycle
-`SplashActivity.onCreate()` initializes the UI and starts the splash flow.
-
-### 2. Handler / Delay
-```kotlin
-Handler(Looper.getMainLooper()).postDelayed({
-    // Navigate after delay
-}, 2500)
+| Technology | Description |
+|---|---|
+| Kotlin | Primary programming language |
+| Android SDK | Native Android development |
+| XML | UI layout implementation |
+| ConstraintLayout | Responsive UI positioning |
+| Android Activity | Screen and lifecycle management |
+| Android Animation | Splash
